@@ -8,13 +8,11 @@
       "native_translation": "Contemplating falcons",
       "hero": "The existence proof.",
       "importance": 8,
-      "featured": true,
-      "group": "production-systems",
+      "featured": false,
       "themes": [
         "craft",
         "attention"
       ],
-      "sort_order_within_group": 10,
       "tags": [
         "software",
         "production-system",
@@ -106,7 +104,9 @@
           ]
         },
         "contract_issues": []
-      }
+      },
+      "door": "software",
+      "sort_order_within_door": 10
     }
   ]
 }
