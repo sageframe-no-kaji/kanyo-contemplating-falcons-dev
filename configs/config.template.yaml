@@ -456,6 +456,10 @@ ntfy_topic: "kanyo_admin_errors"
 # nest_status   — One-line status (e.g. "Active nesting", "Fledgling season").
 # maintainer    — Organisation or person who operates the camera.
 # maintainer_url — Optional link to the maintainer's website or donate page.
+# status        — Optional. Set to temporarily_down while a camera's stream is gone:
+#                 the viewer says so and stops requesting live video. Remove it when
+#                 the stream returns. Stopping the detector is a separate step.
+# status_note   — Optional sentence shown to visitors with that status.
 # description   — 1–3 sentence description shown on the stream page.
 
 display:

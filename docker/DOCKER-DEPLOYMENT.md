@@ -47,7 +47,9 @@ One compose project drives the whole fleet:
 ├── kanyo-nsw/
 ├── kanyo-fortwayne/
 ├── kanyo-umass/
-└── kanyo-bigbear/             ← defined in compose, not normally running
+├── kanyo-bigbear/             ← behind a compose profile
+├── kanyo-evergy/              ← behind a compose profile
+└── kanyo-baltimore/           ← behind a compose profile
 ```
 
 The canonical compose template is [docker/docker-compose.yml](docker-compose.yml)
@@ -65,6 +67,8 @@ KANYO_CAM2_ROOT=/opt/services/kanyo-nsw
 KANYO_CAM4_ROOT=/opt/services/kanyo-fortwayne
 KANYO_CAM5_ROOT=/opt/services/kanyo-umass
 KANYO_CAM6_ROOT=/opt/services/kanyo-bigbear
+KANYO_EVERGY_ROOT=/opt/services/kanyo-evergy
+KANYO_BALTIMORE_ROOT=/opt/services/kanyo-baltimore
 ```
 
 ### Upgrade
