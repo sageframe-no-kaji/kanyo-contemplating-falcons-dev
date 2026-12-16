@@ -44,10 +44,10 @@ yt-dlp --js-runtimes node -f "best[height<=720]" -g <watch-url>
   removed from the detection invocation when the backoff system landed
   (commit `2bcf04c`).
 - **yt-dlp version floor.** `yt-dlp>=2024.12.01` is pinned in the
-  requirements files, and the Docker images upgrade yt-dlp (plus
-  `yt-dlp-ejs`) at build time. YouTube changes its player API periodically and
-  older yt-dlp versions simply stop working; when capture breaks after a
-  YouTube-side change, pulling a fresh image (or rebuilding) is the first
+  requirements files, and the Docker images install exact versions of yt-dlp
+  and `yt-dlp-ejs`. YouTube changes its player API periodically and older
+  yt-dlp versions simply stop working; when capture breaks after a
+  YouTube-side change, bumping the Dockerfile pins and releasing is the first
   move.
 
 Once resolved, the direct URL feeds continuous HLS segment fetches, 24/7, per
@@ -108,9 +108,11 @@ accounting keep short drops from corrupting event records.
 ### yt-dlp version rot
 
 YouTube periodically changes its API and older yt-dlp versions stop resolving
-streams. Symptom: resolution failures across all streams after a period of
-stable operation, with no 403s. Remedy: pull a floating-tip image or rebuild
-so the build-time `pip install --upgrade yt-dlp yt-dlp-ejs` picks up the fix.
+streams. Symptom: resolution failures on one or more streams after a period of
+stable operation, with no 403s. Pure-live streams can fail first while DVR
+streams keep working (Harvard, 2026-12). Remedy: bump the exact yt-dlp and
+yt-dlp-ejs pins in the Dockerfiles and release. Rebuilding without changing the
+pins does nothing, because the CI layer cache reuses the old install.
 
 ---
 

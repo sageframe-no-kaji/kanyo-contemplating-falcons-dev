@@ -73,8 +73,10 @@ RUN pip install --no-cache-dir -r requirements-base.txt
 COPY --chown=app:app docker/requirements-ml-cuda.txt .
 RUN pip install --no-cache-dir -r requirements-ml-cuda.txt
 
-# Upgrade yt-dlp at build time to get latest YouTube API fixes; yt-dlp-ejs required for n-challenge JS solver
-RUN pip install --upgrade yt-dlp yt-dlp-ejs
+# yt-dlp is pinned exactly: an unversioned --upgrade line never changes, so the CI
+# layer cache keeps serving an old yt-dlp. Bump these versions to ship a YouTube fix.
+# yt-dlp-ejs is the n-challenge JS solver and must move together with yt-dlp.
+RUN pip install --no-cache-dir yt-dlp==2026.12.12 yt-dlp-ejs==0.9.0
 
 # Set YOLO cache directory BEFORE downloading model
 ENV YOLO_CONFIG_DIR=/app/.config

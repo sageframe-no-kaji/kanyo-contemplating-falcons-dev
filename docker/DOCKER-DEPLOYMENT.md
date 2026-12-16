@@ -212,9 +212,9 @@ sudo docker logs kanyo-<site>-gpu --tail 100
 
 ### YouTube stream fails
 
-yt-dlp is upgraded at image build time. If YouTube changes break stream capture,
-a floating-tip image (`:nvidia`) or a new release usually carries the fixed
-yt-dlp. Persistent 403s across all streams usually mean an IP ban — see
+yt-dlp and yt-dlp-ejs are pinned to exact versions in each Dockerfile. If YouTube
+changes break stream capture, bump both pins and cut a new release; rebuilding
+without changing the pins ships the same yt-dlp. Persistent 403s across all streams usually mean an IP ban — see
 `ops/ban-watch.sh`.
 
 ### High memory usage
