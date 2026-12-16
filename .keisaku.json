@@ -9,10 +9,12 @@
       "hero": "The existence proof.",
       "importance": 8,
       "featured": false,
+      "door": "software",
       "themes": [
         "craft",
         "attention"
       ],
+      "sort_order_within_door": 10,
       "tags": [
         "software",
         "production-system",
@@ -33,7 +35,7 @@
         },
         {
           "label": "GitHub repo",
-          "url": "https://github.com/sageframe-no-kaji/kanyo"
+          "url": "https://github.com/sageframe-no-kaji/kanyo-contemplating-falcons-dev"
         }
       ],
       "tech_stack": "Python (opencv-python-headless, ultralytics, numpy, Pillow, yt-dlp, pyyaml, loguru, requests, jinja2, markdown, python-dateutil, tzdata)",
@@ -104,9 +106,7 @@
           ]
         },
         "contract_issues": []
-      },
-      "door": "software",
-      "sort_order_within_door": 10
+      }
     }
   ]
 }
