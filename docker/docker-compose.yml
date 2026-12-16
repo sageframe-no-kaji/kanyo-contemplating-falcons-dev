@@ -24,6 +24,8 @@
 #       KANYO_CAM4_ROOT      (/opt/services/kanyo-fortwayne)
 #       KANYO_CAM5_ROOT      (/opt/services/kanyo-umass)
 #       KANYO_CAM6_ROOT      (/opt/services/kanyo-bigbear)
+#       KANYO_EVERGY_ROOT    (/opt/services/kanyo-evergy)
+#       KANYO_BALTIMORE_ROOT (/opt/services/kanyo-baltimore)
 #       KANYO_SERVICES_ROOT  (optional; parent of the per-site dirs for the
 #                             dashboard's stream auto-discovery mount,
 #                             default /opt/services — issue #5)
@@ -84,9 +86,14 @@ services:
       - ${KANYO_CAM2_ROOT}/clips:/app/clips
       - ${KANYO_CAM2_ROOT}/logs:/app/logs
 
+  # fortwayne is temporarily down: the operator's live stream has ended. The
+  # profile keeps a plain `docker compose up -d` from starting it. When the
+  # stream returns, update its video_source, remove display.status from its
+  # config.yaml, and delete the profiles line.
   fortwayne-gpu:
     <<: *kanyo-gpu-service
     container_name: kanyo-fortwayne-gpu
+    profiles: ["fortwayne"]
     volumes:
       - ${KANYO_CODE_ROOT}/cookies.txt:/app/cookies.txt:rw
       - ${KANYO_CAM4_ROOT}/config.yaml:/app/config.yaml:ro
@@ -102,8 +109,10 @@ services:
       - ${KANYO_CAM5_ROOT}/clips:/app/clips
       - ${KANYO_CAM5_ROOT}/logs:/app/logs
 
-  # bigbear is defined but not normally running (matches the host). Start it
-  # explicitly with:  docker compose --profile bigbear up -d bigbear-gpu
+  # bigbear, evergy and baltimore run in production but sit behind profiles, so
+  # they must be started by name:
+  #   docker compose --profile bigbear --profile evergy --profile baltimore \
+  #     up -d bigbear-gpu evergy-gpu baltimore-gpu
   bigbear-gpu:
     <<: *kanyo-gpu-service
     container_name: kanyo-bigbear-gpu
@@ -113,6 +122,26 @@ services:
       - ${KANYO_CAM6_ROOT}/config.yaml:/app/config.yaml:ro
       - ${KANYO_CAM6_ROOT}/clips:/app/clips
       - ${KANYO_CAM6_ROOT}/logs:/app/logs
+
+  evergy-gpu:
+    <<: *kanyo-gpu-service
+    container_name: kanyo-evergy-gpu
+    profiles: ["evergy"]
+    volumes:
+      - ${KANYO_CODE_ROOT}/cookies.txt:/app/cookies.txt:rw
+      - ${KANYO_EVERGY_ROOT}/config.yaml:/app/config.yaml:ro
+      - ${KANYO_EVERGY_ROOT}/clips:/app/clips
+      - ${KANYO_EVERGY_ROOT}/logs:/app/logs
+
+  baltimore-gpu:
+    <<: *kanyo-gpu-service
+    container_name: kanyo-baltimore-gpu
+    profiles: ["baltimore"]
+    volumes:
+      - ${KANYO_CODE_ROOT}/cookies.txt:/app/cookies.txt:rw
+      - ${KANYO_BALTIMORE_ROOT}/config.yaml:/app/config.yaml:ro
+      - ${KANYO_BALTIMORE_ROOT}/clips:/app/clips
+      - ${KANYO_BALTIMORE_ROOT}/logs:/app/logs
 
   # ---------------------------------------------------------------------------
   # Admin dashboard — built ON THE HOST from the kanyo-code checkout.

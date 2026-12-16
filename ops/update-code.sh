@@ -23,7 +23,8 @@ REMOTE_HOST="${2:-kanyo}"
 IMAGE_REPO="ghcr.io/sageframe-no-kaji/kanyo-contemplating-falcons-dev"
 ADMIN_DIR="/opt/services/kanyo-admin"
 CANARY="harvard-gpu"
-FLEET="nsw-gpu fortwayne-gpu umass-gpu"
+# fortwayne is left out while its stream is down (see docker/docker-compose.yml).
+FLEET="nsw-gpu umass-gpu bigbear-gpu evergy-gpu baltimore-gpu"
 
 if [ -z "${IMAGE_TAG}" ]; then
     echo "Usage: $0 <image-tag> [remote-host]"
