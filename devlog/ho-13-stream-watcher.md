@@ -14,7 +14,7 @@ status: planned
 
 ## Problem
 
-Four of five cameras failed in the autumn of 2026 and nobody was told in a way that registered.
+All five cameras failed, fully or for most of each day, in the autumn of 2026, and nobody was told in a way that registered.
 
 - Harvard recorded nothing after 2026-11-24. The installed yt-dlp could no longer resolve its stream.
 - NSW and UMass each watched for about 52 minutes a day from at least 2026-12-09 to 12-15, the limit of the logs. Their streams dropped about once a minute until the 50-attempt daily cap, and the detectors slept for the rest of the day.
@@ -80,7 +80,7 @@ The work is one agent conversation framed by this document. It has no child task
 
 ## Acceptance criteria
 
-- Replaying the logs of 2026-12-15 reports Harvard, Big Bear, NSW and UMass as down, each with the right cause.
+- Replaying the logs of 2026-12-15 reports all five cameras as down, each with the right cause (Fort Wayne with its status removed).
 - A camera marked `temporarily_down` or `retired` never reports down.
 - A healthy camera recreated ten minutes ago does not alert.
 - Stopping one detector on kanyo, with Andrew's agreement, turns only that camera's monitor red within 35 minutes, and starting it turns the monitor green.
