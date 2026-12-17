@@ -48,7 +48,7 @@ One check takes 0.29 ms. The sample is small and comes from one evening.
 ## Open questions, answered during the build
 
 - Does the label appear on the first highlight frame, or fade in? Record one transition each way. The ten-second arrival confirmation covers a short gap; a longer one needs a delay.
-- Does the Conservancy camera show a live view by day in winter? A daylight sample on 2026-12-17 answers this. If it never does, Baltimore stays held until spring even with this change.
+- Does the Conservancy camera ever show a live view in winter? Not when sampled: eight of eight frames on the evening of 2026-12-16 and eight of eight between 09:38 and 09:45 Eastern on 2026-12-17 were highlights. Baltimore stays held until nesting starts, around March, even with this change. Charlo is the camera that gains from it now.
 
 ## Not in scope
 
@@ -73,7 +73,7 @@ One agent conversation, no child tasks. Executor: Opus.
 - A visit in progress when highlights begin closes at the last live frame.
 - With `skip_highlights: false` the frame path is unchanged.
 - The watcher reports a camera in highlights as up, with the reason.
-- Baltimore runs for 24 hours on kanyo without logging a visit from recorded footage.
+- Once its live view returns, Baltimore runs for 24 hours on kanyo without logging a visit from recorded footage.
 
 ## Verification
 
@@ -81,7 +81,7 @@ One agent conversation, no child tasks. Executor: Opus.
 black --check . && isort --check . && mypy src/ && pytest
 ```
 
-Then release v1.2.0, start Charlo and Baltimore on it, and compare a day of their visits with the footage.
+Then release v1.2.0, run Charlo on it, and compare a day of its visits with the footage.
 
 ## Close
 
