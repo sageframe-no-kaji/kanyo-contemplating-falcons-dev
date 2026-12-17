@@ -26,6 +26,7 @@
 #       KANYO_CAM6_ROOT      (/opt/services/kanyo-bigbear)
 #       KANYO_EVERGY_ROOT    (/opt/services/kanyo-evergy)
 #       KANYO_BALTIMORE_ROOT (/opt/services/kanyo-baltimore)
+#       KANYO_CHARLO_ROOT    (/opt/services/kanyo-charlo)
 #       KANYO_SERVICES_ROOT  (optional; parent of the per-site dirs for the
 #                             dashboard's stream auto-discovery mount,
 #                             default /opt/services — issue #5)
@@ -109,10 +110,11 @@ services:
       - ${KANYO_CAM5_ROOT}/clips:/app/clips
       - ${KANYO_CAM5_ROOT}/logs:/app/logs
 
-  # bigbear, evergy and baltimore run in production but sit behind profiles, so
+  # bigbear, evergy and charlo run in production but sit behind profiles, so
   # they must be started by name:
-  #   docker compose --profile bigbear --profile evergy --profile baltimore \
-  #     up -d bigbear-gpu evergy-gpu baltimore-gpu
+  #   docker compose up -d bigbear-gpu evergy-gpu charlo-gpu
+  # baltimore is held: its stream plays recorded footage marked HIGHLIGHT, which
+  # would be logged as live visits. Do not start it until that is handled.
   bigbear-gpu:
     <<: *kanyo-gpu-service
     container_name: kanyo-bigbear-gpu
@@ -142,6 +144,16 @@ services:
       - ${KANYO_BALTIMORE_ROOT}/config.yaml:/app/config.yaml:ro
       - ${KANYO_BALTIMORE_ROOT}/clips:/app/clips
       - ${KANYO_BALTIMORE_ROOT}/logs:/app/logs
+
+  charlo-gpu:
+    <<: *kanyo-gpu-service
+    container_name: kanyo-charlo-gpu
+    profiles: ["charlo"]
+    volumes:
+      - ${KANYO_CODE_ROOT}/cookies.txt:/app/cookies.txt:rw
+      - ${KANYO_CHARLO_ROOT}/config.yaml:/app/config.yaml:ro
+      - ${KANYO_CHARLO_ROOT}/clips:/app/clips
+      - ${KANYO_CHARLO_ROOT}/logs:/app/logs
 
   # ---------------------------------------------------------------------------
   # Admin dashboard — built ON THE HOST from the kanyo-code checkout.
