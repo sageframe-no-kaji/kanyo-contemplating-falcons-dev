@@ -460,6 +460,9 @@ ntfy_topic: "kanyo_admin_errors"
 #                 the viewer says so and stops requesting live video. Remove it when
 #                 the stream returns. Stopping the detector is a separate step.
 # status_note   — Optional sentence shown to visitors with that status.
+# return_watch  — Optional, with temporarily_down. ops/stream_watch.py looks here once
+#                 a day for a new stream: page is the operator's web page that
+#                 embeds the video, channel is their YouTube channel URL.
 # description   — 1–3 sentence description shown on the stream page.
 
 display:

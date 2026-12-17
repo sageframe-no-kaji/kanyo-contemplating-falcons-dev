@@ -2,15 +2,15 @@
 ho: "13"
 title: Stream watcher
 description: A script on kanyo checks that every camera is processing frames, alerts when one is not, and watches for Fort Wayne's return.
-status: planned
+status: in-progress
 ---
 
 # HO-13: Stream Watcher
 
 **Date:** 2026-12-16
-**Status:** AUTHORED—awaiting approval
+**Status:** BUILT, NOT INSTALLED—approved 2026-12-17; the alert route (Decision 5) needs a ruling
 **Preceded by:** v1.1.1 (yt-dlp pinned) and `display.status` in the viewer (kanyo-viewer PR #10)
-**Antagonist review:** undecided. Advice: yes—a watcher that fails quietly recreates the problem it exists to catch.
+**Antagonist review:** yes—a watcher that fails quietly recreates the problem it exists to catch.
 
 ## Problem
 
@@ -44,7 +44,7 @@ The signals that existed could not show this:
 **Decision 3—When a camera is down:**
 
 - no summary for 30 minutes, or
-- coverage under 80 percent over 24 hours. A camera added or recreated less than 24 hours ago is measured from its container's start.
+- coverage under 80 percent over 24 hours. A camera added or recreated less than 24 hours ago is measured from its container's creation. Creation, not start: a crash loop resets the start time every few minutes and would always look new.
 
 **Decision 4—The alert says why:** the first matching cause, taken from the log and `docker inspect`.
 
@@ -56,9 +56,11 @@ The signals that existed could not show this:
 | restart count rising | crash loop |
 | none of these | no frames, cause unknown; gives the last log time |
 
-**Decision 5—Channel:** one Uptime Kuma push monitor per camera. Kuma alerts on a change of state, and alerts when a monitor stops hearing from the script. kanyo reports to Jikidō today and has no Kuma token, so the monitors and tokens are new. Tokens live in a gitignored env file on the host.
+**Decision 5—Channel:** one Uptime Kuma push monitor per camera. Kuma alerts on a change of state, and alerts when a monitor stops hearing from the script.
 
-**Decision 6—Fort Wayne's return:** once a day, read the video ID embedded on the operator's falcon page and ask yt-dlp whether the operator's YouTube channel is live. A new ID or a live stream sends one message with the link. A person updates the config. The page and channel to check sit in the camera's config as `display.return_watch`.
+**Open: how the verdict reaches Kuma.** The build found that kanyo, which is off-site, cannot connect to Kuma. miseba has the same problem and koan solves it: koan runs the host's check over SSH and pushes the result (`sf-health-relay.sh`). The proposal is the same for the watcher. koan then holds the tokens, and reports every camera down when it cannot reach kanyo. Jikidō is reachable from kanyo but only displays; it sends no notification.
+
+**Decision 6—Fort Wayne's return:** once a day, read the video ID embedded on the operator's falcon page and ask yt-dlp whether the operator's YouTube channel is live. A new ID or a live stream turns that camera's monitor red with the link in the message, which Kuma announces once. Three failed looks in a row also turn it red. A person updates the config. The page and channel to check sit in the camera's config as `display.return_watch`.
 
 **Deferred decision: the old alerts.** After seven days in which the watcher's verdicts match reality, set `ntfy_admin_enabled: false` on each camera.
 
@@ -95,10 +97,22 @@ black --check . && isort --check . && mypy src/ && pytest
 python3 ops/stream_watch.py --dry-run   # on kanyo: prints each verdict, sends nothing
 ```
 
+## Replay of 2026-12-15
+
+Run on kanyo against that day's logs:
+
+```
+DOWN bigbear    no frames in the last 24 h: the broadcast has ended; it needs a new link
+DOWN fortwayne  no frames in the last 24 h: the broadcast has ended; it needs a new link
+DOWN harvard    no frames in the last 24 h: yt-dlp cannot resolve the stream (installed 2026.07.04)
+DOWN nsw        no frames for 2 h: it used up its 50 daily connection attempts and went dormant
+DOWN umass      no frames for 4 h: it used up its 50 daily connection attempts and went dormant
+```
+
 ## Needed from Andrew
 
 - One Kuma push monitor per camera, with its token and a notification attached.
-- The antagonist review choice above.
+- The ruling on Decision 5.
 
 ## Close
 
