@@ -40,7 +40,7 @@
       ],
       "tech_stack": "Python (opencv-python-headless, ultralytics, numpy, Pillow, yt-dlp, pyyaml, loguru, requests, jinja2, markdown, python-dateutil, tzdata)",
       "created": "2026-01-20",
-      "last_updated": "2026-08-07",
+      "last_updated": "2026-12-17",
       "conceived": "2025-12-12",
       "short_description": "A production computer-vision pipeline that watches wildlife cameras around the clock and turns raw video into detections, clips, and notifications.",
       "substantive_description": [
@@ -62,7 +62,7 @@
       "availability": "shipped",
       "usage": "others",
       "_keisaku": {
-        "generated_at": "2026-11-24T17:07:19",
+        "generated_at": "2026-12-17T07:15:01",
         "generator_version": "1",
         "sources": {
           "readme": "README.md",
